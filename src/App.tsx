@@ -7,7 +7,9 @@ import {
   RadioGroup,
   FormControlLabel,
   Checkbox,
+  IconButton,
 } from '@mui/material';
+import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
 import TabButton from './components/TabButton';
 import AmountInput from './components/AmountInput';
 import TextInputField from './components/TextInputField';
@@ -123,49 +125,89 @@ function App() {
           </Box>
         </Box>
 
-        {/* Radio Group */}
-        <RadioGroup
-          value={requisiteType}
-          onChange={(e) => setRequisiteType(e.target.value)}
-          sx={{ mb: 1.5 }}
+        {/* Radio Group and Card Number in one white block */}
+        <Box
+          sx={{
+            backgroundColor: 'background.paper',
+            borderRadius: '12px',
+            padding: '14px 16px',
+            mb: 1.5,
+          }}
         >
-          <Box sx={{ display: 'flex', gap: 4, mb: 1.5 }}>
-            <FormControlLabel
-              value="card"
-              control={<Radio />}
-              label="Номер карты"
-              sx={{
-                margin: 0,
-                '& .MuiFormControlLabel-label': {
-                  fontSize: '15px',
-                  fontWeight: 400,
-                  lineHeight: '18px',
-                },
-              }}
-            />
-            <FormControlLabel
-              value="contract"
-              control={<Radio />}
-              label="Номер договора"
-              sx={{
-                margin: 0,
-                '& .MuiFormControlLabel-label': {
-                  fontSize: '15px',
-                  fontWeight: 400,
-                  lineHeight: '18px',
-                },
-              }}
-            />
-          </Box>
-        </RadioGroup>
+          <RadioGroup
+            value={requisiteType}
+            onChange={(e) => setRequisiteType(e.target.value)}
+            sx={{ mb: 1.5 }}
+          >
+            <Box sx={{ display: 'flex', gap: 4 }}>
+              <FormControlLabel
+                value="card"
+                control={<Radio />}
+                label="Номер карты"
+                sx={{
+                  margin: 0,
+                  '& .MuiFormControlLabel-label': {
+                    fontSize: '15px',
+                    fontWeight: 400,
+                    lineHeight: '18px',
+                  },
+                }}
+              />
+              <FormControlLabel
+                value="contract"
+                control={<Radio />}
+                label="Номер договора"
+                sx={{
+                  margin: 0,
+                  '& .MuiFormControlLabel-label': {
+                    fontSize: '15px',
+                    fontWeight: 400,
+                    lineHeight: '18px',
+                  },
+                }}
+              />
+            </Box>
+          </RadioGroup>
 
-        {/* Input Fields */}
+          {/* Card Number Input inside the same white block */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+            }}
+          >
+            <input
+              type="text"
+              placeholder="Номер карты"
+              value={cardNumber}
+              onChange={(e) => setCardNumber(e.target.value)}
+              style={{
+                border: 'none',
+                outline: 'none',
+                fontSize: '17px',
+                fontWeight: 400,
+                lineHeight: '20px',
+                width: '100%',
+                backgroundColor: 'transparent',
+                fontFamily: 'inherit',
+                color: '#000000',
+              }}
+            />
+            <IconButton
+              size="small"
+              sx={{
+                color: 'text.primary',
+                padding: '2px',
+              }}
+            >
+              <ModeEditOutlineOutlinedIcon sx={{ fontSize: '18px' }} />
+            </IconButton>
+          </Box>
+        </Box>
+
+        {/* Other Input Fields */}
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-          <TextInputField
-            placeholder="Номер карты"
-            value={cardNumber}
-            onChange={setCardNumber}
-          />
           <TextInputField
             placeholder="ФИО владельца"
             value={ownerName}

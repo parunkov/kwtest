@@ -12,8 +12,7 @@ const TabButton = ({ label, selected, onClick }: TabButtonProps) => {
       variant={selected ? 'contained' : 'outlined'}
       onClick={onClick}
       sx={{
-        flex: 1,
-        minWidth: 0,
+        px: 3,
       }}
     >
       {label}
