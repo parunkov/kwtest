@@ -1,0 +1,36 @@
+/* Global styles for the application */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Placeholder styling */
+input::placeholder {
+  color: #C7C7CC;
+  opacity: 1;
+}
+
+input::-webkit-input-placeholder {
+  color: #C7C7CC;
+}
+
+input::-moz-placeholder {
+  color: #C7C7CC;
+  opacity: 1;
+}
+
+input:-ms-input-placeholder {
+  color: #C7C7CC;
+}
+
+input::-ms-input-placeholder {
+  color: #C7C7CC;
+}
